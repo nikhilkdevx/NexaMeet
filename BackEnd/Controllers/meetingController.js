@@ -1,6 +1,7 @@
 const Meeting = require("../Models/meeting");
 const ExpressError = require("../utilis/ExpressError");
 const { StatusCodes } = require("http-status-codes");
+const mongoose = require("mongoose");
 
 module.exports.create = async (req,res)=> {
     const newMeeting = await Meeting.create({
