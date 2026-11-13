@@ -12,5 +12,15 @@ module.exports.create = async (req,res)=> {
 
 module.exports.join = async(req,res)=>{
     const {meetingId} = req.body;
-    const result = await Meeting.findById(meetingId);
+    const meeting = await Meeting.findById(meetingId);
+    if(meeting.errors){
+        return new ExpressError(StatusCodes.BAD_REQUEST,meeting.errors.message);
+    }
+    const isParticipant = meeting.participants.some(id => id.equals(req.user.userId));
+    if(!isParticipant){
+        meeting.participants.push(req.user.userId);
+    }
+    await meeting.save();
+    res.status(StatusCodes.OK).json(meeting);
+    
 }
