@@ -13,7 +13,7 @@ module.exports.create = async (req,res)=> {
 
 module.exports.join = async(req,res)=>{
     const {meetingId} = req.body;
-    if(!mongoose.Types.objectId.isValid(meetingId)){
+    if(!mongoose.isObjectIdOrHexString(meetingId)){
         throw new ExpressError(StatusCodes.BAD_REQUEST,"Invalid Meeting Id");
     }
     const meeting = await Meeting.findById(meetingId);

@@ -62,6 +62,11 @@ export default function Prejoin(){
             alert("Please Enter a Meeting Id");
             return;
         }
+        const token =  window.localStorage.getItem("token");
+        if(!token){
+            alert("You Need To Log In to Create Meet.");
+            return;
+        }
         
         const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/meetings/join`,
             {
@@ -78,12 +83,12 @@ export default function Prejoin(){
             }
             
         );
-        const data = await response.json();
+        const meeting = await response.json();
         if(!response.ok){
-            alert(data.message || "Unable to join meeting");
+            alert(meeting.message || "Unable to join meeting");
             return;
         }
-        navigate(`/meeting/${data._id}/live`);
+        navigate(`/meeting/${meeting._id}/live`);
     }
 
     const handleCreateMeeting = async () => { 
