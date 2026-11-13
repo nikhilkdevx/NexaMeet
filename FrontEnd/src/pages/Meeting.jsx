@@ -240,7 +240,10 @@ export default function Meeting(){
     },[camera]);
     
     return (
+    <div>
+        <p style={{paddingTop : "10px",paddingLeft : "10px"}}>Meeting Id: {meetingId} </p>
     <div className="meeting-room">
+        
 
         <main className="meeting-stage">
 
@@ -343,6 +346,7 @@ export default function Meeting(){
 
         </main>
 
+    </div>
     </div>
     );
     
