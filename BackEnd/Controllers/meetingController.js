@@ -12,9 +12,12 @@ module.exports.create = async (req,res)=> {
 
 module.exports.join = async(req,res)=>{
     const {meetingId} = req.body;
+    if(!mongoose.Types.objectId.isValid(meetingId)){
+        throw new ExpressError(StatusCodes.BAD_REQUEST,"Invalid Meeting Id");
+    }
     const meeting = await Meeting.findById(meetingId);
-    if(meeting.errors){
-        return new ExpressError(StatusCodes.BAD_REQUEST,meeting.errors.message);
+    if(!meeting){
+        return new ExpressError(StatusCodes.NOT_FOUND,"Invalid Meeting Id");
     }
     const isParticipant = meeting.participants.some(id => id.equals(req.user.userId));
     if(!isParticipant){
