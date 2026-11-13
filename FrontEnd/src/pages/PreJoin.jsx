@@ -67,6 +67,10 @@ export default function Prejoin(){
 
     const handleCreateMeeting = async () => { 
         const token =  window.localStorage.getItem("token");
+        if(!token){
+            alert("You Need To Log In to Create Meet.");
+            return;
+        }
         const response = await fetch(
             `${import.meta.env.VITE_BACKEND_URL}/api/meetings/create`,
             {
