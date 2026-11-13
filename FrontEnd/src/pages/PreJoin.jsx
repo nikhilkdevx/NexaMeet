@@ -56,13 +56,34 @@ export default function Prejoin(){
         setIsSpeakerOn((prev) => !prev);
     };
 
-    const handleJoinMeeting = (e) => {
+    const handleJoinMeeting = async (e) => {
         e.preventDefault();
         if(!meetingId.trim()){
             alert("Please Enter a Meeting Id");
             return;
         }
-        navigate(`/meeting/${meetingId.trim()}/live`);
+        
+        const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/meetings/join`,
+            {
+                method:"POST",
+                headers:{
+                    "content-Type":"application/json",
+                    Authorization:`Bearer ${token}`
+
+                },
+                body : JSON.stringify({
+                    meetingId:meetingId.trim()
+                })
+                
+            }
+            
+        );
+        const data = await response.json();
+        if(!response.ok){
+            alert(data.message || "Unable to join meeting");
+            return;
+        }
+        navigate(`/meeting/${data._id}/live`);
     }
 
     const handleCreateMeeting = async () => { 
