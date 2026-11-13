@@ -18,7 +18,7 @@ module.exports.join = async(req,res)=>{
     }
     const meeting = await Meeting.findById(meetingId);
     if(!meeting){
-        return new ExpressError(StatusCodes.NOT_FOUND,"Invalid Meeting Id");
+        throw new ExpressError(StatusCodes.NOT_FOUND,"Invalid Meeting Id");
     }
     const isParticipant = meeting.participants.some(id => id.equals(req.user.userId));
     if(!isParticipant){
