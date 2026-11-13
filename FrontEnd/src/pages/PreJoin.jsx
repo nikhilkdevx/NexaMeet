@@ -21,7 +21,8 @@ export default function Prejoin(){
             });
             videoRef.current.srcObject = streamRef.current;
         } catch(err){
-            console.log(err);
+            alert(err);
+            return;
         }
        
     }
