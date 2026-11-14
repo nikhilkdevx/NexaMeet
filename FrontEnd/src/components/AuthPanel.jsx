@@ -48,7 +48,7 @@ export default function AuthData() {
 
         try {
             const response = await fetch(
-                `http://localhost:9090/auth/${isSignup ? "register" : "login"}`,
+                `${import.meta.env.VITE_BACKEND_URL}/auth/${isSignup ? "register" : "login"}`,
                 {
                     method: "POST",
                     headers: {
