@@ -3,11 +3,14 @@ const jwt = require("jsonwebtoken");
 const { saveMessage } = require("./messageController");
 const ExpressErrror = require("../utilis/ExpressError");
 const {StatusCodes} = require("http-status-codes");
+// require("dotenv").config();
 
 const initSocket = (server) => {
     const io = new Server(server,{
         cors : {
-            origin : process.env.FRONTEND_URL
+            origin : process.env.FRONTEND_URL,
+            methods:["GET","POST"],
+            credentials:true
         }
     });
 

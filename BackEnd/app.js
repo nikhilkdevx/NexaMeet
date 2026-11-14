@@ -2,12 +2,13 @@ const express = require("express");
 const http = require("http");
 const app = express();
 const server = http.createServer(app);
+const dotenv = require("dotenv");
+dotenv.config();
 const initSocket = require("./Controllers/socketManager");
 initSocket(server);
 const cors = require("cors");
 
-const dotenv = require("dotenv");
-dotenv.config();
+
 const { StatusCodes } = require("http-status-codes");
 
 const mongoose = require("mongoose");
