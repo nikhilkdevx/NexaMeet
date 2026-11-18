@@ -1,6 +1,6 @@
 
 import "./Navbar.css";
-import NexaLogo from "../assets/Nexa-logo.png";
+import NexaLogo from "../../assets/Nexa-logo.png";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
