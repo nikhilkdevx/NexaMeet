@@ -12,7 +12,7 @@ const cors = require("cors");
 const { StatusCodes } = require("http-status-codes");
 
 const mongoose = require("mongoose");
-mongoose.connect("mongodb://127.0.0.1:27017/zoom")
+mongoose.connect( process.env.MONGODB_URL)
 .then(()=>{
     console.log("MONGODB CONNECTED");
 })
@@ -28,8 +28,8 @@ app.use(cors({
     origin : process.env.FRONTEND_URL
 }));
 
-const PORT = 9090;
-server.listen(PORT,()=>{
+const PORT = process.env.PORT || 9090;
+server.listen(PORT,"0.0.0.0",()=>{
     console.log(`APP IS LISTENING TO ${PORT}`);
 });
 
