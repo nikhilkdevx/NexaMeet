@@ -28,7 +28,7 @@ app.use(cors({
     origin : process.env.FRONTEND_URL
 }));
 
-const PORT = process.env.PORT || 9090;
+const PORT = process.env.PORT;
 server.listen(PORT,"0.0.0.0",()=>{
     console.log(`APP IS LISTENING TO ${PORT}`);
 });
