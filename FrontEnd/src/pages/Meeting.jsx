@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import socket from "../socket";
 import "./Meeting.css";
 import {useParams } from "react-router-dom";
-import { Mic, MicOff, Video, VideoOff, MonitorUp, MonitorDown, MessageCircle, PhoneOff } from "lucide-react";
+import { Mic, MicOff, Video, VideoOff, MonitorUp, MonitorDown, MessageCircle, PhoneOff, AlignCenter } from "lucide-react";
 
 export default function Meeting(){
     const {meetingId} = useParams();
@@ -241,7 +241,7 @@ export default function Meeting(){
     
     return (
     <div>
-        <p style={{paddingTop : "10px",paddingLeft : "10px"}}>Meeting Id: {meetingId} </p>
+        <p style={{paddingTop : "10px",paddingLeft : "10px"}} className = "meetId">Meeting Id: {meetingId} </p>
     <div className="meeting-room">
         
 

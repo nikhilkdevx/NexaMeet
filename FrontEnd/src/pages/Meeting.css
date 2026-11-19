@@ -168,6 +168,9 @@
     overflow-y: auto;
 }
 
+.meetId {
+    text-align: center;
+}
 /* Common message style */
 .chat-message {
     max-width: 80%;
