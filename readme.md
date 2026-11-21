@@ -22,10 +22,16 @@ NexaMeet is deployed using Render, with separate frontend and backend services a
 ## Screenshots
 
 ### Landing Page
-![NexaMeet Landing Page](docs/screenshots/landing-page.png)
+![NexaMeet Landing Page](screenshots/home.png)
+
+### Authentication Page
+![NexaMeet Authentication Page](screenshots/auth.png)
 
 ### Meeting Setup
-![NexaMeet Meeting Setup](docs/screenshots/meeting-setup.png)
+![NexaMeet Meeting Setup](screenshots/prejoin.png)
+
+### Meeting Page
+![NexaMeet Meeting Page](screenshots/meeting.png)
 
 ## Features
 
