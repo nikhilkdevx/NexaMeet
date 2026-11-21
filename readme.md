@@ -11,6 +11,8 @@ A full-stack, real-time video conferencing application that makes it easy to con
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
   <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/WebRTC-Real--Time%20Communication-333333?style=for-the-badge" alt="WebRTC" />
+  <img src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" alt="Socket.IO" />
+
 </p>
 
 ## Live Demo
