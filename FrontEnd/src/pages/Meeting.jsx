@@ -37,7 +37,7 @@ export default function Meeting(){
     useEffect(()=>{
         const getCurrentUser = async() =>{
             const response = await fetch(
-                `${process.env.VITE_BACKEND_URL}/api/user/me`,
+                `${import.meta.env.VITE_BACKEND_URL}/api/user/me`,
                 {
                     headers : {
                         Authorization : `Bearer ${token}`
