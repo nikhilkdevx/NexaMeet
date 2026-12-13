@@ -15,12 +15,13 @@ export default function Meeting(){
     const meetingIdRef = useRef("");
     const [messages,setMessages] = useState([]);
     const [messageInput,setMessageInput] = useState("");
+    const [currentUserId,setCurrentUserId] = useState(null);
 
     useEffect(()=>{
         meetingIdRef.current = meetingId;
     },[meetingId]);
 
-    const currentUserId = localStorage.getItem("userId");
+    const token = localStorage.getItem("token");
     const [isMicOn,setIsMicOn] = useState(true);
     const [isCameraOn,setIscameraOn] = useState(true);
     const [isChatOpen,setIsChatOpen] = useState(false);
@@ -32,6 +33,26 @@ export default function Meeting(){
     useEffect(()=>{
         handleCamera();
     },[]);
+
+    useEffect(()=>{
+        const getCurrentUser = async() =>{
+            const response = await fetch(
+                "http://localhost:9090/api/me",
+                {
+                    headers : {
+                        Authorization : `Bearer ${token}`
+                    }
+                }
+            );
+            if(!response.ok) return;
+            const data = await response.json();
+            setCurrentUserId(data.userId);
+
+        }
+        if(token) getCurrentUser();
+        // send a Req to backend with token 
+        // check if token recieved or not
+    },[token]);
 
     const handleCamera = async () => {
         try{
@@ -315,6 +336,7 @@ export default function Meeting(){
                         ) : (
                             messages.map((message) => {
                                 const isMyMessage = message.sender._id === currentUserId;
+                                console.log(currentUserId);
                                 return (
                                     <div
                                         key={message._id}

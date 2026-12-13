@@ -30,7 +30,7 @@ app.use(cors({
 
 const PORT = process.env.PORT;
 server.listen(PORT,"0.0.0.0",()=>{
-    console.log(`APP IS LISTENING TO ${PORT}`);
+    console.log(`APP IS LISTENING TO ${PORT}`); 
 });
 
 app.get("/",(req,res)=>{
@@ -43,6 +43,9 @@ app.use("/auth",authRoutes);
 
 const meetRoutes = require("./routes/meetRoutes");
 app.use("/api/meetings",meetRoutes);
+
+const userRoutes = require("./routes/userRoutes");
+app.use("/api/user",userRoutes);
 
 // ERROR HANDLING LOGIC
 app.use((err,req,res,next)=>{
