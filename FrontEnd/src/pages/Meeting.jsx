@@ -37,7 +37,7 @@ export default function Meeting(){
     useEffect(()=>{
         const getCurrentUser = async() =>{
             const response = await fetch(
-                "http://localhost:9090/api/me",
+                "http://localhost:9090/api/user/me",
                 {
                     headers : {
                         Authorization : `Bearer ${token}`
@@ -50,8 +50,6 @@ export default function Meeting(){
 
         }
         if(token) getCurrentUser();
-        // send a Req to backend with token 
-        // check if token recieved or not
     },[token]);
 
     const handleCamera = async () => {
