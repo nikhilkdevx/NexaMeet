@@ -334,7 +334,6 @@ export default function Meeting(){
                         ) : (
                             messages.map((message) => {
                                 const isMyMessage = message.sender._id === currentUserId;
-                                console.log(currentUserId);
                                 return (
                                     <div
                                         key={message._id}
